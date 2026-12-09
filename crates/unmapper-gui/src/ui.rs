@@ -1671,6 +1671,22 @@ mod tests {
     fn retina() -> egui::Context {
         let ctx = egui::Context::default();
         ctx.set_pixels_per_point(2.0);
+        // Since egui 0.38 the frame on which the scale changes is laid out at
+        // half the window, 400 x 300 points, and the next frame hit-tests the
+        // pointer against those rectangles: a press at (500, 250) hovers
+        // nothing. A real window is given its scale by winit before the first
+        // frame, so spend that frame here, where no test is looking.
+        let mut out = ctx.run_ui(
+            egui::RawInput {
+                screen_rect: Some(egui::Rect::from_min_size(
+                    egui::pos2(0.0, 0.0),
+                    egui::vec2(VIEW.0 as f32, VIEW.1 as f32),
+                )),
+                ..Default::default()
+            },
+            |_| {},
+        );
+        out.textures_delta.clear();
         ctx
     }
 
