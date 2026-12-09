@@ -20,8 +20,10 @@ repository = "https://github.com/stoatworks-labs/UnMapper"
 
 # Version skew between egui-wgpu and wgpu is the classic failure here: two wgpu
 # versions in one tree compile fine and then refuse to share a Device, because
-# `wgpu::Device` from 29 and from 30 are different types. egui-wgpu 0.35 depends
-# on wgpu 29, so wgpu is pinned to 29 rather than left to float to the newest.
+# `wgpu::Device` from 30 and from 31 are different types. egui-wgpu 0.38 depends
+# on wgpu 30, so wgpu is pinned to 30 rather than left to float to the newest.
+# Dependabot offered wgpu 31 alongside egui 0.38 in December 2026 and the tree
+# got both; take wgpu 31 only when an egui-wgpu release asks for it.
 # If you bump egui, re-check with:
 #     cargo tree | grep -oE '(^|[^-])wgpu v[0-9.]+'
 # and make sure exactly one version comes back.
@@ -29,9 +31,9 @@ repository = "https://github.com/stoatworks-labs/UnMapper"
 # egui 0.37 made `default_fonts` opt-in, and only eframe turns it back on.
 # UnMapper drives egui-wgpu/egui-winit directly, so without it every glyph
 # in the GUI is drawn as a box.
-egui = { version = "0.37.0", features = ["default_fonts"] }
-egui-wgpu = "0.37.0"
-egui-winit = "0.37.0"
+egui = { version = "0.38.0", features = ["default_fonts"] }
+egui-wgpu = "0.38.0"
+egui-winit = "0.38.0"
 wgpu = "30"
 winit = "0.30.13"
 
