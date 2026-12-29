@@ -192,7 +192,7 @@ fn write_panel(w: &mut W, p: &Panel) -> std::io::Result<()> {
 }
 
 pub(crate) fn to_xml(show: &Show) -> std::io::Result<String> {
-    let mut w: W = Writer::new_with_indent(Cursor::new(Vec::new()), b' ', 2);
+    let mut w: W = Writer::new_with_indent(Cursor::new(Vec::new()), ' ', 2);
 
     w.write_event(Event::Decl(quick_xml::events::BytesDecl::new(
         "1.0",
