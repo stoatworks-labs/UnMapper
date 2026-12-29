@@ -34,7 +34,7 @@ repository = "https://github.com/stoatworks-labs/UnMapper"
 egui = { version = "0.38.0", features = ["default_fonts"] }
 egui-wgpu = "0.38.0"
 egui-winit = "0.38.0"
-wgpu = "30"
+wgpu = "31"
 winit = "0.30.13"
 
 serde = { version = "1", features = ["derive"] }
